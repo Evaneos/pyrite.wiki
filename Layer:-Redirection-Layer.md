@@ -1,3 +1,5 @@
+> This page is still in a **draft** revision
+
 # Goal
 
 The **RedirectionLayer** will help you handle all your redirections concerns easily.
