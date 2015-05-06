@@ -13,7 +13,7 @@ In all the examples above, I'll use this basic sample `yml` file:
 
 ```yml
 routes:
-    home:
+    home-old-way:
         route:
             pattern: "/home-old"
             methods: [ get ]
@@ -21,19 +21,19 @@ routes:
             PyriteSessionFactory: { 'start': true }
             PyriteApplicationFactory:
                 RedirectionLayer:
-                    redirect: '/home'
+                    movetohome: '/home'
                 Executor: [ RedirectController ]
 
 ```
 
 When I'll refer to it, I'll only change the `RedirectionLayer` section for more clarity.
 
-Basically, you have to know that the RedirectionLayer is waiting for the `ReponseBag::ACTION_RESULT` value in the `responseBag` to determine which action to run.
+Basically, you have to know that the RedirectionLayer is waiting for the `ResponseBag::ACTION_RESULT` value in the `responseBag` to determine which action to run.
 
 
 ### 1 - Simple URL redirect
 
-This is the simplest one. You want to redirect a specific route to another one. In our example, redirect `home-old` to `home`.
+This is the simplest one. You want to redirect a specific route to another one. In our example, redirect `home-old-way` to `home`.
 
 So what we're going to do inside the `execute` method of our `RedirectController` is to return a string refering to the value set in the config. In our case the config string is "redirect".
 
@@ -51,14 +51,14 @@ class RedirectController implements Executable
      */
     public function execute(Request $request, ResponseBag $bag)
     {
-        return 'redirect';
+        return 'movetohome';
     }
 }
 ```
 
 Then, as the `RedirectionLayer` match the param in the config, it will redirect to `/home`. In fact, this layer only add an header in the `$responseBag` containing the 'Location' property.
 
-### 2 - Avdanced URL redirect
+### 2 - Advanced URL redirect
 
 You can do a redirect with a more advanced logic inside the controller. Let's see an example:
 
@@ -92,7 +92,7 @@ That's it!
 
 ### 3 - URL redirect to a route
 
-If you want to redirect to antoher route you've already defined, then this section is for you.
+If you want to redirect to another route you've already defined, then this section is for you.
 
 You simply have to do:
 
